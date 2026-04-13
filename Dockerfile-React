@@ -1,0 +1,19 @@
+FROM node:18-alpine
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy package configurations
+COPY package.json package-lock.json* ./
+
+# Install dependencies
+RUN npm install
+
+# Copy all local project files
+COPY . .
+
+# Expose Vite's default port
+EXPOSE 5173
+
+# Command to run the application binding to all interfaces
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
